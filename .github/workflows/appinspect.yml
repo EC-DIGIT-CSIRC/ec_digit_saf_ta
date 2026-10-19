@@ -24,8 +24,15 @@ jobs:
           git archive --format=tar.gz --prefix=ec_digit_saf_ta/ -o build/ec_digit_saf_ta.tar.gz HEAD
 
       - name: Run Splunk AppInspect CLI
-        uses: splunk/appinspect-cli-action@b921af152d0c2c3a2d9692d4c8e5f521a05f126e # v2.9.0
+        uses: splunk/appinspect-cli-action@3ed4792331bcf20282ed778d36fe3d8864461d9e # v2.17.0
         with:
           app_path: build/ec_digit_saf_ta.tar.gz
           included_tags: cloud
           result_file: appinspect_result.json
+
+      - name: Upload AppInspect report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: appinspect-report
+          path: appinspect_result.json
