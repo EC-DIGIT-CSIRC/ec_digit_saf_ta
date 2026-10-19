@@ -14,17 +14,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Stage app package contents
-        # Build the shipped package layout with `git archive` so the
-        # `.gitattributes` export-ignore rules decide exactly what is
-        # inspected (tests/, local/, CI files are excluded).
+      - name: Build app package
+        # Build a gzip-compressed tarball with `git archive` so the
+        # `.gitattributes` export-ignore rules decide exactly what ships
+        # (tests/, local/, CI files are excluded). AppInspect's packaging
+        # checks require a compressed .tar.gz, not a loose directory.
         run: |
           mkdir -p build
-          git archive --format=tar --prefix=ec_digit_saf_ta/ HEAD | tar -x -C build
+          git archive --format=tar.gz --prefix=ec_digit_saf_ta/ -o build/ec_digit_saf_ta.tar.gz HEAD
 
       - name: Run Splunk AppInspect CLI
         uses: splunk/appinspect-cli-action@b921af152d0c2c3a2d9692d4c8e5f521a05f126e # v2.9.0
         with:
-          app_path: build/ec_digit_saf_ta
+          app_path: build/ec_digit_saf_ta.tar.gz
           included_tags: cloud
           result_file: appinspect_result.json

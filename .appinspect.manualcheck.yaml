@@ -1,0 +1,10 @@
+# AppInspect manual checks reviewed for this add-on.
+# Each entry records a manual check that was verified by inspecting the
+# scripted inputs under bin/ (read_cases.py, read_case_tags.py, utils.py).
+# Comments must be non-empty for the appinspect-cli-action to accept them.
+
+check_for_builtin_functions:
+  comment: 'Reviewed: scripts use only file I/O (open) on the app''s own cases/state/config files plus json and print for event output. No eval, exec or compile.'
+
+check_for_generic_operating_system_services:
+  comment: 'Reviewed: no subprocess, socket, or system-service calls. The only OS interaction is os.environ.get("SPLUNK_HOME") and pathlib file access within the app directories.'

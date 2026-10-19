@@ -9,3 +9,5 @@ local/** export-ignore
 .github/** export-ignore
 .gitignore export-ignore
 .gitattributes export-ignore
+.appinspect.manualcheck.yaml export-ignore
+.appinspect.expect.yaml export-ignore
