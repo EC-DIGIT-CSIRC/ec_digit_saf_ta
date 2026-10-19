@@ -1,0 +1,11 @@
+# Files and directories excluded from `git archive` output (the shipped
+# app package). These are development/CI artefacts that must not end up in
+# the Splunk Cloud package, which would otherwise trigger AppInspect findings.
+tests export-ignore
+tests/** export-ignore
+local export-ignore
+local/** export-ignore
+.github export-ignore
+.github/** export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
