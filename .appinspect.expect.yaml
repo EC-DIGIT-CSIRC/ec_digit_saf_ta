@@ -1,0 +1,9 @@
+# AppInspect expected failures.
+# Record any AppInspect failures that are known and accepted here, each with a
+# non-empty comment referencing the associated ADDON/APPCERT ticket, e.g.:
+#
+#   check_name:
+#     comment: 'ADDON-123: reason this failure is expected and accepted'
+#
+# This add-on currently has no expected failures; the file is kept (empty) so
+# the appinspect-cli-action can generate its report without erroring.
