@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Build app package
         # Build a gzip-compressed tarball with `git archive` so the
@@ -24,7 +24,7 @@ jobs:
           git archive --format=tar.gz --prefix=ec_digit_saf_ta/ -o build/ec_digit_saf_ta.tar.gz HEAD
 
       - name: Run Splunk AppInspect CLI
-        uses: splunk/appinspect-cli-action@3ed4792331bcf20282ed778d36fe3d8864461d9e # v2.17.0
+        uses: splunk/appinspect-cli-action@f747438f22d73e65abc4793864d9527803d0f30e # v2.18.1
         with:
           app_path: build/ec_digit_saf_ta.tar.gz
           included_tags: cloud
